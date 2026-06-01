@@ -47,6 +47,7 @@ st.markdown("""
         opacity: 0.8;
         animation: floatUp 8s linear infinite;
         z-index: 999;
+        pointer-events: none;
     }
     @keyframes floatUp {
         0% { bottom: -100px; opacity: 0; transform: translateX(0); }
@@ -61,6 +62,7 @@ st.markdown("""
         font-size: 20px;
         animation: twinkle 2s ease-in-out infinite;
         z-index: 998;
+        pointer-events: none;
     }
     @keyframes twinkle {
         0%, 100% { opacity: 0.2; text-shadow: 0 0 5px gold; }
@@ -69,8 +71,8 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Generate random balloons and stars using JavaScript injected via HTML
-html_js = """
+# JavaScript to create balloons and stars – injected via markdown
+js_code = """
 <div id="balloon-container"></div>
 <div id="star-container"></div>
 
@@ -105,7 +107,7 @@ html_js = """
 </script>
 """
 
-st.components.v1.html(html_js, height=0)
+st.markdown(js_code, unsafe_allow_html=True)
 
 # Main content
 st.markdown("""
@@ -115,8 +117,8 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Image of the bill - replace with your actual image link
-bill_image_url = "https://github.com/Deslandes1/250-Trump-bill/blob/main/250%20Trump.png"  # <-- Changed to your link
+# **CORRECTED RAW IMAGE URL** – use the raw GitHub link
+bill_image_url = "https://raw.githubusercontent.com/Deslandes1/250-Trump-bill/main/250%20Trump.png"
 
 st.markdown(f"""
 <div class="bill-container">
