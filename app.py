@@ -70,7 +70,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Generate random balloons and stars using JavaScript injected via HTML
-# But we can also create them with pure CSS using multiple divs. Simpler: use JS to add random elements.
 html_js = """
 <div id="balloon-container"></div>
 <div id="star-container"></div>
@@ -116,9 +115,8 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Image of the bill (replace with your actual image link)
-# Placeholder image – replace the URL below with your final picture link
-bill_image_url = "https://raw.githubusercontent.com/Deslandes1/trump-bill/main/trump250.jpg"  # <-- CHANGE THIS TO YOUR ACTUAL IMAGE LINK
+# Image of the bill - replace with your actual image link
+bill_image_url = "https://github.com/Deslandes1/250-Trump-bill/blob/main/250%20Trump.png"  # <-- Changed to your link
 
 st.markdown(f"""
 <div class="bill-container">
