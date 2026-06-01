@@ -71,7 +71,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# JavaScript to create balloons and stars – injected via markdown
+# JavaScript to create many balloons and stars instantly, and keep generating them
 js_code = """
 <div id="balloon-container"></div>
 <div id="star-container"></div>
@@ -79,6 +79,12 @@ js_code = """
 <script>
     const balloonEmojis = ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈'];
     const starEmojis = ['⭐', '🌟', '✨', '⭐', '🌟', '✨', '⭐', '🌟', '✨'];
+
+    // Create initial balloons and stars instantly
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => createBalloon(), i * 50);
+        setTimeout(() => createStar(), i * 20);
+    }
 
     function createBalloon() {
         const balloon = document.createElement('div');
@@ -102,22 +108,22 @@ js_code = """
         setTimeout(() => { star.remove(); }, 2000);
     }
 
-    setInterval(createBalloon, 800);
-    setInterval(createStar, 300);
+    // Continuous generation every 400ms for balloons, 150ms for stars
+    setInterval(createBalloon, 400);
+    setInterval(createStar, 150);
 </script>
 """
 
 st.markdown(js_code, unsafe_allow_html=True)
 
-# Main content
+# Main content – removed the extra text line
 st.markdown("""
 <div style="text-align: center; margin-top: 20px;">
     <h1 style="color: #ffd966;">🇺🇸 Trump $250 Bill 🇺🇸</h1>
-    <p style="color: white; font-size: 1.2rem;">Watch it spin with balloons and stars!</p>
 </div>
 """, unsafe_allow_html=True)
 
-# **CORRECTED RAW IMAGE URL** – use the raw GitHub link
+# Corrected raw image URL
 bill_image_url = "https://raw.githubusercontent.com/Deslandes1/250-Trump-bill/main/250%20Trump.png"
 
 st.markdown(f"""
@@ -126,4 +132,4 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-st.caption("✨ Spinning effect + flying balloons and twinkling stars ✨")
+st.caption("✨ Spinning bill with flying balloons and stars ✨")
