@@ -68,6 +68,15 @@ st.markdown("""
         0%, 100% { opacity: 0.2; text-shadow: 0 0 5px gold; }
         50% { opacity: 1; text-shadow: 0 0 20px gold; }
     }
+    .credit {
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1rem;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        text-shadow: 0 0 5px #4488ff;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -116,7 +125,7 @@ js_code = """
 
 st.markdown(js_code, unsafe_allow_html=True)
 
-# Main content – removed the extra text line
+# Main content – title only
 st.markdown("""
 <div style="text-align: center; margin-top: 20px;">
     <h1 style="color: #ffd966;">🇺🇸 Trump $250 Bill 🇺🇸</h1>
@@ -131,5 +140,8 @@ st.markdown(f"""
     <img src="{bill_image_url}" class="spinning-bill" alt="Trump $250 Bill">
 </div>
 """, unsafe_allow_html=True)
+
+# Credit line in strong white
+st.markdown('<div class="credit">GlobalInternet.py software built by Gesner Deslandes</div>', unsafe_allow_html=True)
 
 st.caption("✨ Spinning bill with flying balloons and stars ✨")
